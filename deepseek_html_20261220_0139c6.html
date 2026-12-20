@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Русские в США — Гайд для эмигрантов</title>
+<style>
+  :root{
+    --bg:#f7f9fc;
+    --card:#ffffff;
+    --text:#1a2233;
+    --muted:#5b6b85;
+    --accent:#2f6feb;
+    --accent2:#e8f0ff;
+    --border:#e3e9f2;
+    --shadow:0 6px 20px rgba(20,40,80,.08);
+    --green:#2f9e63;
+    --green2:#e9f9ef;
+    --red:#e5484d;
+    --red2:#fff5f5;
+    --orange:#e08a1e;
+    --orange2:#fff8ec;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+  }
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    max-width:1100px;margin:0 auto;padding:14px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    flex-wrap:wrap;
+  }
+  .logo{font-weight:800;font-size:18px;letter-spacing:.3px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap}
+  .nav-links a{
+    text-decoration:none;color:var(--muted);
+    padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;
+    transition:.2s;
+  }
+  .nav-links a:hover{background:var(--accent2);color:var(--accent)}
+  .lang{
+    display:flex;gap:4px;background:var(--accent2);
+    border-radius:10px;padding:4px;
+  }
+  .lang button{
+    border:none;background:transparent;padding:6px 12px;
+    border-radius:8px;font-weight:700;cursor:pointer;color:var(--muted);
+    font-size:13px;transition:.2s;
+  }
+  .lang button.active{background:var(--accent);color:#fff}
+
+  .hero{
+    max-width:1100px;margin:0 auto;padding:70px 20px 40px;
+    text-align:center;
+  }
+  .hero h1{
+    font-size:clamp(28px,5vw,44px);
+    margin:0 0 14px;line-height:1.15;
+    letter-spacing:-.5px;
+  }
+  .hero p{
+    font-size:clamp(15px,2.2vw,18px);
+    color:var(--muted);max-width:720px;margin:0 auto 26px;
+  }
+  .hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .badge{
+    background:var(--card);border:1px solid var(--border);
+    padding:8px 14px;border-radius:999px;font-size:13px;
+    color:var(--muted);font-weight:600;box-shadow:var(--shadow);
+  }
+
+  main{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+  section{margin:56px 0;scroll-margin-top:90px}
+  h2{
+    font-size:clamp(22px,3.4vw,30px);
+    margin:0 0 6px;letter-spacing:-.3px;
+  }
+  h2 .emoji{margin-right:8px}
+  .sub{color:var(--muted);margin:0 0 24px;font-size:15px}
+
+  .grid{
+    display:grid;gap:18px;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  }
+  .card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:22px;box-shadow:var(--shadow);
+    transition:.25s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,40,80,.12)}
+  .card h3{
+    margin:0 0 10px;font-size:17px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .card h3 .ic{
+    width:32px;height:32px;border-radius:10px;
+    background:var(--accent2);color:var(--accent);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:16px;flex-shrink:0;
+  }
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .card ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+  .card li{margin:5px 0}
+
+  .steps{display:grid;gap:14px;counter-reset:step}
+  .step{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:14px;padding:18px 20px 18px 68px;
+    position:relative;box-shadow:var(--shadow);
+  }
+  .step::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:18px;top:18px;
+    width:34px;height:34px;border-radius:10px;
+    background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:15px;
+  }
+  .step h4{margin:0 0 4px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+
+  .warning{
+    background:var(--red2);border:1px solid #fbd5d5;
+    border-left:4px solid var(--red);
+    border-radius:12px;padding:16px 18px;color:#7a1c1c;
+    font-size:14.5px;
+  }
+  .warning strong{color:#b91c1c}
+  .tip{
+    background:var(--green2);border:1px solid #c9efd8;
+    border-left:4px solid var(--green);
+    border-radius:12px;padding:16px 18px;color:#14532d;
+    font-size:14.5px;
+  }
+  .tip strong{color:#166534}
+  .note{
+    background:var(--orange2);border:1px solid #f6e0b5;
+    border-left:4px solid var(--orange);
+    border-radius:12px;padding:16px 18px;color:#6b4a12;
+    font-size:14.5px;
+  }
+  .note strong{color:#8a5a0a}
+
+  .community{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:22px;box-shadow:var(--shadow);
+  }
+  .community h3{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:8px}
+  .community .tag{
+    display:inline-block;background:var(--accent2);color:var(--accent);
+    font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;
+    margin-bottom:10px;
+  }
+  .community p{margin:0 0 8px;color:var(--muted);font-size:14.5px}
+  .community ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+  .community li{margin:4px 0}
+
+  table{
+    width:100%;border-collapse:collapse;background:var(--card);
+    border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+    font-size:14.5px;
+  }
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border)}
+  th{background:var(--accent2);color:var(--accent);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+  tr:last-child td{border-bottom:none}
+  td{color:var(--muted)}
+  td b{color:var(--text)}
+
+  .two-col{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+  footer{
+    border-top:1px solid var(--border);
+    background:#fff;padding:28px 20px;text-align:center;
+    color:var(--muted);font-size:14px;
+  }
+
+  @media(max-width:640px){
+    .nav-links a{padding:6px 9px;font-size:13px}
+    .step{padding-left:60px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">🇺🇸 Русские в <span>США</span></div>
+    <nav class="nav-links" id="navLinks"></nav>
+    <div class="lang">
+      <button id="btnRU" class="active" onclick="setLang('ru')">RU</button>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <h1 id="heroTitle"></h1>
+    <p id="heroText"></p>
+    <div class="hero-badges">
+      <span class="badge" id="badge1"></span>
+      <span class="badge" id="badge2"></span>
+      <span class="badge" id="badge3"></span>
+      <span class="badge" id="badge4"></span>
+    </div>
+  </section>
+
+  <!-- IMMIGRATION -->
+  <section id="immigrate">
+    <h2><span class="emoji">🛂</span><span data-ru="Как иммигрируют в США" data-en="How people immigrate to the USA"></span></h2>
+    <p class="sub" data-ru="Отдельной визы для россиян нет — используются общие пути. Вот основные варианты." data-en="There is no special visa for Russians — the same routes are used. Here are the main options."></p>
+
+    <div class="steps">
+      <div class="step">
+        <h4 data-ru="Семейная иммиграция" data-en="Family-based immigration"></h4>
+        <p data-ru="Гражданин США или обладатель грин-карты подаёт петицию на супруга, родителя, ребёнка или брата/сестру. Самый надёжный путь, но ожидание может занять от нескольких месяцев (супруги граждан) до 10+ лет (братья/сёстры граждан)." data-en="A U.S. citizen or green card holder petitions for a spouse, parent, child or sibling. The most reliable route, but waiting can take from a few months (spouses of citizens) to 10+ years (siblings of citizens)."></p>
+      </div>
+      <div class="step">
+        <h4 data-ru="Рабочая виза (H-1B, O-1, L-1)" data-en="Work visa (H-1B, O-1, L-1)"></h4>
+        <p data-ru="Для специалистов в IT, науке, инженерии, медицине. H-1B требует работодателя-спонсора и выигрыша в лотерее (подача в марте, старт в октябре). O-1 — для людей с выдающимися способностями. L-1 — перевод внутри компании." data-en="For IT, science, engineering, medicine professionals. H-1B needs a sponsoring employer and winning the lottery (filing in March, start in October). O-1 is for people with extraordinary ability. L-1 is an intra-company transfer."></p>
+      </div>
+      <div class="step">
+        <h4 data-ru="Грин-карта по таланту (EB-1, EB-2 NIW)" data-en="Green card by talent (EB-1, EB-2 NIW)"></h4>
+        <p data-ru="EB-1 — для выдающихся учёных, артистов, спортсменов. EB-2 NIW (National Interest Waiver) позволяет подать на грин-карту без работодателя, если ваша работа важна для США. Популярно среди учёных и IT-специалистов." data-en="EB-1 is for outstanding scientists, artists, athletes. EB-2 NIW (National Interest Waiver) lets you apply for a green card without an employer if your work benefits the USA. Popular among scientists and IT specialists."></p>
+      </div>
+      <div class="step">
+        <h4 data-ru="Учёба (F-1, J-1)" data-en="Study (F-1, J-1)"></h4>
+        <p data-ru="Поступление в университет или колледж. После учёбы можно получить OPT (практика до 1–3 лет) и попробовать перейти на рабочую визу. Многие используют этот путь как ступеньку к постоянному проживанию." data-en="Enrolling in a university or college. After graduation you can get OPT (work practice for 1–3 years) and try to move to a work visa. Many use this path as a step to permanent residence."></p>
+      </div>
+      <div class="step">
+        <h4 data-ru="Убежище (Asylum)" data-en="Asylum"></h4>
+        <p data-ru="После 2022 года этот путь стал намного сложнее. В 2026 году одобряют лишь около 28% заявлений россиян. Депортации выросли с 222 (2023) до 1200+ (2025). Заявление нужно подать в течение 1 года после въезда." data-en="After 2022 this path became much harder. In 2026 only about 28% of Russian applications are approved. Deportations rose from 222 (2023) to 1,200+ (2025). The application must be filed within 1 year of arrival."></p>
+      </div>
+      <div class="step">
+        <h4 data-ru="Диверсификационная лотерея (DV)" data-en="Diversity Visa lottery (DV)"></h4>
+        <p data-ru="Россия в последние годы не участвует в DV-лотерее (страна исключена). Граждане РФ могут участвовать, только если родились в другой стране-участнице." data-en="Russia has not participated in the DV lottery in recent years (the country is excluded). Russian citizens can only participate if they were born in another eligible country."></p>
+      </div>
+    </div>
+
+    <div class="warning" style="margin-top:20px">
+      <strong data-ru="Важно:" data-en="Important:"></strong>
+      <span data-ru=" В январе 2026 года США приостановили выдачу иммиграционных виз гражданам 75 стран, включая Россию. Ситуация остаётся неопределённой — проверяйте официальные источники (travel.state.gov, uscis.gov)." data-en=" In January 2026 the U.S. paused immigrant visa issuance for citizens of 75 countries, including Russia. The situation remains uncertain — check official sources (travel.state.gov, uscis.gov)."></span>
+    </div>
+  </section>
+
+  <!-- COMMUNITIES -->
+  <section id="communities">
+    <h2><span class="emoji">🏙</span><span data-ru="Популярные русскоязычные сообщества" data-en="Popular Russian-speaking communities"></span></h2>
+    <p class="sub" data-ru="Где живут русские, где есть работа, русские магазины и школы." data-en="Where Russians live, where there are jobs, Russian shops and schools."></p>
+
+    <div class="grid">
+      <div class="community">
+        <span class="tag">New York</span>
+        <h3>🗽 Брайтон-Бич / Brighton Beach</h3>
+        <p data-ru="Самый известный русскоязычный район в Бруклине. Русские магазины, рестораны, аптеки, парикмахерские, школы." data-en="The most famous Russian-speaking area in Brooklyn. Russian shops, restaurants, pharmacies, barbershops, schools."></p>
+        <ul>
+          <li data-ru="Много работы в сфере услуг и строительства" data-en="Many service and construction jobs"></li>
+          <li data-ru="Аренда 1-комнатной квартиры — $2 000–2 800/мес" data-en="1-bedroom rent — $2,000–2,800/mo"></li>
+          <li data-ru="Метро B/Q — до Манхэттена ~50 минут" data-en="Subway B/Q — ~50 min to Manhattan"></li>
+        </ul>
+      </div>
+
+      <div class="community">
+        <span class="tag">California</span>
+        <h3>🌴 Сакраменто / Sacramento</h3>
+        <p data-ru="Много новых иммигрантов из России и Украины. Жильё дешевле, чем в других частях Калифорнии." data-en="Many new immigrants from Russia and Ukraine. Housing is cheaper than elsewhere in California."></p>
+        <ul>
+          <li data-ru="Аренда 1-комнатной квартиры — $1 500–2 000/мес" data-en="1-bedroom rent — $1,500–2,000/mo"></li>
+          <li data-ru="Работа: транспорт, стройка, сфера услуг" data-en="Jobs: transportation, construction, services"></li>
+          <li data-ru="64,6% русских дома говорят не по-английски" data-en="64.6% of Russians do not speak English at home"></li>
+        </ul>
+      </div>
+
+      <div class="community">
+        <span class="tag">California</span>
+        <h3>🌉 Сан-Франциско / San Francisco</h3>
+        <p data-ru="IT-специалисты, высокая концентрация программистов и учёных. Дорогое жильё." data-en="IT specialists, high concentration of programmers and scientists. Expensive housing."></p>
+        <ul>
+          <li data-ru="Зарплаты в IT — $150 000+" data-en="IT salaries — $150,000+"></li>
+          <li data-ru="Аренда 1-комнатной квартиры — $3 000+" data-en="1-bedroom rent — $3,000+"></li>
+        </ul>
+      </div>
+
+      <div class="community">
+        <span class="tag">California</span>
+        <h3>🎬 Лос-Анджелес / Los Angeles</h3>
+        <p data-ru="Кино, музыка, дизайн, IT. Большая русскоязычная община в районе Fairfax и West Hollywood." data-en="Film, music, design, IT. Large Russian-speaking community in Fairfax and West Hollywood."></p>
+        <ul>
+          <li data-ru="Аренда 1-комнатной квартиры — $2 200–3 000/мес" data-en="1-bedroom rent — $2,200–3,000/mo"></li>
+        </ul>
+      </div>
+
+      <div class="community">
+        <span class="tag">Illinois</span>
+        <h3>🏢 Чикаго / Chicago</h3>
+        <p data-ru="Русскоязычные районы: Роджерс-Парк и Уэст-Ридж. Доступное жильё и много работы." data-en="Russian-speaking areas: Rogers Park and West Ridge. Affordable housing and plenty of jobs."></p>
+        <ul>
+          <li data-ru="Аренда 1-комнатной квартиры — $1 300–1 800/мес" data-en="1-bedroom rent — $1,300–1,800/mo"></li>
+          <li data-ru="Работа: логистика, медицина, стройка" data-en="Jobs: logistics, healthcare, construction"></li>
+        </ul>
+      </div>
+
+      <div class="community">
+        <span class="tag">Florida</span>
+        <h3>🌊 Майами / Miami</h3>
+        <p data-ru="Тёплый климат, русскоязычный бизнес, много ресторанов. Район Sunny Isles." data-en="Warm climate, Russian-speaking business, many restaurants. Sunny Isles area."></p>
+        <ul>
+          <li data-ru="Аренда 1-комнатной квартиры — $1 800–2 500/мес" data-en="1-bedroom rent — $1,800–2,500/mo"></li>
+        </ul>
+      </div>
+
+      <div class="community">
+        <span class="tag">Washington</span>
+        <h3>🌲 Сиэтл / Seattle</h3>
+        <p data-ru="IT-хаб (Amazon, Microsoft). Высокие зарплаты, дорогое жильё." data-en="IT hub (Amazon, Microsoft). High salaries, expensive housing."></p>
+        <ul>
+          <li data-ru="Аренда 1-комнатной квартиры — $2 000–2 500/мес" data-en="1-bedroom rent — $2,000–2,500/mo"></li>
+        </ul>
+      </div>
+
+      <div class="community">
+        <span class="tag">Texas</span>
+        <h3>🤠 Остин / Austin</h3>
+        <p data-ru="Быстро растущий IT-город. Нет налога штата на доход, дешевле Калифорнии." data-en="Fast-growing IT city. No state income tax, cheaper than California."></p>
+        <ul>
+          <li data-ru="Аренда 1-комнатной квартиры — $1 500–2 000/мес" data-en="1-bedroom rent — $1,500–2,000/mo"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOUSING -->
+  <section id="housing">
+    <h2><span class="emoji">🏠</span><span data-ru="Как найти жильё" data-en="How to find housing"></span></h2>
+    <p class="sub" data-ru="Пошагово: от поиска до подписания договора." data-en="Step by step: from search to signing the lease."></p>
+
+    <div class="steps">
+      <div class="step">
+        <h4 data-ru="Выберите район" data-en="Choose a neighbourhood"></h4>
+        <p data-ru="Смотрите на расстояние до работы, школы, метро. Проверяйте уровень преступности на сайтах like niche.com или crimegrade.org." data-en="Look at distance to work, schools, subway. Check crime rates on sites like niche.com or crimegrade.org."></p>
+      </div>
+      <div class="step">
+        <h4 data-ru="Ищите на проверенных сайтах" data-en="Search on reliable sites"></h4>
+        <p data-ru="Zillow, Apartments.com, Rent.com, Craigslist (осторожно с мошенниками). В русскоязычных районах — местные Telegram-чаты и Facebook-группы." data-en="Zillow, Apartments.com, Rent.com, Craigslist (beware of scammers). In Russian-speaking areas — local Telegram chats and Facebook groups."></p>
+      </div>
+      <div class="step">
+        <h4 data-ru="Подготовьте документы" data-en="Prepare documents"></h4>
+        <p data-ru="Паспорт, виза, SSN или ITIN, доказательство дохода (pay stubs, bank statements), рекомендации от прошлых арендодателей. Без кредитной истории могут попросить депозит 2–3 месяца." data-en="Passport, visa, SSN or ITIN, proof of income (pay stubs, bank statements), references from previous landlords. Without credit history, a deposit of 2–3 months may be requested."></p>
+      </div>
+      <div class="step">
+        <h4 data-ru="Осмотрите квартиру лично" data-en="View the apartment in person"></h4>
+        <p data-ru="Никогда не переводите деньги до осмотра и подписания договора. Мошенники часто просят депозит «за бронь» по фото." data-en="Never transfer money before viewing and signing the lease. Scammers often ask for a deposit 'to reserve' based on photos."></p>
+      </div>
+      <div class="step">
+        <h4 data-ru="Прочитайте договор (lease)" data-en="Read the lease"></h4>
+        <p data-ru="Обратите внимание на срок, условия расторжения, размер депозита, правила с животными и гостями. Не стесняйтесь просить объяснения." data-en="Pay attention to the term, termination conditions, deposit amount, pet and guest rules. Do not hesitate to ask for explanations."></p>
+      </div>
+      <div class="step">
+        <h4 data-ru="Оформите коммунальные услуги" data-en="Set up utilities"></h4>
+        <p data-ru="Электричество, газ, интернет, вода. В некоторых квартирах всё включено (utilities included) — уточняйте заранее." data-en="Electricity, gas, internet, water. Some apartments include utilities — ask in advance."></p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:20px">
+      <strong data-ru="Совет:" data-en="Tip:"></strong>
+      <span data-ru=" Если нет кредитной истории, предложите арендодателю больший депозит или предоплату за несколько месяцев — это повышает шансы." data-en=" If you have no credit history, offer the landlord a larger deposit or several months' prepayment — this increases your chances."></span>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <h2><span class="emoji">💼</span><span data-ru="Как найти работу" data-en="How to find a job"></span></h2>
+    <p class="sub" data-ru="Где искать, как проходить собеседования и какие профессии востребованы." data-en="Where to search, how to interview and which professions are in demand."></p>
+
+    <div class="two-col">
+      <div class="card">
+        <h3><span class="ic">🔎</span><span data-ru="Где искать вакансии" data-en="Where to search for jobs"></span></h3>
+        <ul>
+          <li>LinkedIn</li>
+          <li>Indeed.com</li>
+          <li>Glassdoor</li>
+          <li>USAJobs (госсектор)</li>
+          <li data-ru="Русскоязычные Telegram-чаты и Facebook-группы" data-en="Russian-speaking Telegram chats and Facebook groups"></li>
+          <li data-ru="Русские газеты и доски объявлений в районах" data-en="Russian newspapers and bulletin boards in the areas"></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📝</span><span data-ru="Резюме (resume)" data-en="Resume"></span></h3>
+        <p data-ru="В США резюме — 1–2 страницы, без фото, возраста и семейного положения. Указывайте достижения в цифрах. Адаптируйте под каждую вакансию." data-en="In the U.S. a resume is 1–2 pages, no photo, age or marital status. Show achievements in numbers. Tailor it to each vacancy."></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🗣</span><span data-ru="Собеседование" data-en="Interview"></span></h3>
+        <p data-ru="Принято говорить о себе кратко (elevator pitch), задавать вопросы о компании. Часто несколько этапов: HR, техническое интервью, финал." data-en="It is common to give a short elevator pitch and ask questions about the company. Often several stages: HR, technical interview, final."></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📄</span><span data-ru="Документы для работы" data-en="Work documents"></span></h3>
+        <p data-ru="SSN (номер соцстрахования), разрешение на работу (EAD) или грин-карта. Для некоторых профессий нужна лицензия (врачи, водители, электрики)." data-en="SSN (Social Security number), work permit (EAD) or green card. Some professions need a license (doctors, drivers, electricians)."></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">💰</span><span data-ru="Зарплаты и налоги" data-en="Salaries and taxes"></span></h3>
+        <p data-ru="Зарплата указывается до налогов (gross). Налоги — федеральный + штата, обычно 20–35%. Медицинская страховка часто через работодателя." data-en="Salary is stated before taxes (gross). Taxes — federal + state, usually 20–35%. Health insurance is often through the employer."></p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">⚖️</span><span data-ru="Права работника" data-en="Worker rights"></span></h3>
+        <p data-ru="Минимальная зарплата, сверхурочные (overtime), безопасные условия. При дискриминации можно обратиться в EEOC. Профсоюзы есть в ряде отраслей." data-en="Minimum wage, overtime, safe conditions. In case of discrimination, contact the EEOC. Unions exist in some industries."></p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 12px;font-size:19px" data-ru="Востребованные сферы" data-en="In-demand fields"></h3>
+    <table>
+      <thead>
+        <tr>
+          <th data-ru="Сфера" data-en="Field"></th>
+          <th data-ru="Примеры профессий" data-en="Example jobs"></th>
+          <th data-ru="Зарплата (год)" data-en="Salary (year)"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>IT</b></td>
+          <td data-ru="Программист, инженер, аналитик данных" data-en="Programmer, engineer, data analyst"></td>
+          <td>$110 000 – $200 000+</td>
+        </tr>
+        <tr>
+          <td><b data-ru="Медицина" data-en="Healthcare"></b></td>
+          <td data-ru="Врач, медсестра, ассистент, сиделка" data-en="Doctor, nurse, assistant, home health aide"></td>
+          <td>$40 000 – $250 000+</td>
+        </tr>
+        <tr>
+          <td><b data-ru="Транспорт" data-en="Transportation"></b></td>
+          <td data-ru="Водитель грузовика (CDL), таксист, автомеханик" data-en="Truck driver (CDL), taxi driver, car mechanic"></td>
+          <td>$45 000 – $90 000</td>
+        </tr>
+        <tr>
+          <td><b data-ru="Строительство и сервис" data-en="Construction and services"></b></td>
+          <td data-ru="Строитель, ремонтник, клининг" data-en="Builder, repairman, cleaner"></td>
+          <td>$35 000 – $70 000</td>
+        </tr>
+        <tr>
+          <td><b data-ru="Бизнес" data-en="Business"></b></td>
+          <td data-ru="Магазин, салон, агентство, ресторан" data-en="Shop, salon, agency, restaurant"></td>
+          <td data-ru="Зависит от бизнеса" data-en="Depends on the business"></td>
+        </tr>
+        <tr>
+          <td><b data-ru="Наука" data-en="Science"></b></td>
+          <td data-ru="Исследователь, преподаватель вуза" data-en="Researcher, university lecturer"></td>
+          <td>$60 000 – $120 000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip" style="margin-top:20px">
+      <strong data-ru="Совет:" data-en="Tip:"></strong>
+      <span data-ru=" Начинайте с любой работы, чтобы получить американский опыт (U.S. experience) и рекомендации. Через 1–2 года легче перейти на лучшую позицию." data-en=" Start with any job to gain U.S. experience and references. After 1–2 years it is easier to move to a better position."></span>
+    </div>
+  </section>
+
+  <!-- PROBLEMS -->
+  <section id="problems">
+    <h2><span class="emoji">⚠️</span><span data-ru="Проблемы и адаптация" data-en="Problems and adaptation"></span></h2>
+    <p class="sub" data-ru="Что важно знать заранее, чтобы не потерять время и деньги." data-en="What to know in advance so you do not lose time and money."></p>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="ic">🗣</span><span data-ru="Язык" data-en="Language"></span></h3>
+        <p data-ru="Английский — главный барьер. Без него сложно найти хорошую работу и общаться. Курсы английского есть во многих городах, часто бесплатно (ESL-программы)." data-en="English is the main barrier. Without it, finding a good job and communicating is hard. English courses exist in many cities, often free (ESL programs)."></p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">📄</span><span data-ru="Виза и документы" data-en="Visa and documents"></span></h3>
+        <p data-ru="Правила ужесточаются. Рабочие визы и убежище получить сложнее, чем раньше. Следите за официальными обновлениями." data-en="Rules are getting stricter. Work visas and asylum are harder to get than before. Follow official updates."></p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🎓</span><span data-ru="Диплом" data-en="Diploma"></span></h3>
+        <p data-ru="Часто диплом нельзя использовать сразу. Нужна оценка (credential evaluation) и иногда лицензия. Многие меняют профессию." data-en="Often a diploma cannot be used right away. A credential evaluation is needed, and sometimes a license. Many change profession."></p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">💳</span><span data-ru="Кредитная история" data-en="Credit history"></span></h3>
+        <p data-ru="У новых иммигрантов её нет. Это влияет на аренду жилья, кредиты и даже на некоторые работы. Начинайте строить с secured credit card." data-en="New immigrants have none. This affects renting, loans and even some jobs. Start building it with a secured credit card."></p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🏥</span><span data-ru="Медицина" data-en="Healthcare"></span></h3>
+        <p data-ru="Медицина в США платная и дорогая. Страховка часто через работодателя. До получения страховки изучите программы Medicaid и ACA (Obamacare)." data-en="Healthcare in the U.S. is paid and expensive. Insurance is often through the employer. Before you get insurance, study Medicaid and ACA (Obamacare) programs."></p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🌍</span><span data-ru="Две культуры" data-en="Two cultures"></span></h3>
+        <p data-ru="Дома — русский, на работе — английский. Молодое поколение чаще говорит по-английски. Многие семьи стараются сохранить язык и традиции." data-en="Russian at home, English at work. The younger generation speaks more English. Many families try to keep the language and traditions."></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- USEFUL -->
+  <section id="useful">
+    <h2><span class="emoji">📚</span><span data-ru="Полезные ресурсы" data-en="Useful resources"></span></h2>
+    <p class="sub" data-ru="Официальные источники и сервисы, которым стоит доверять." data-en="Official sources and services you can trust."></p>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="ic">🏛</span>USCIS</h3>
+        <p>uscis.gov — <span data-ru="иммиграционные службы США" data-en="U.S. immigration services"></span></p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🌐</span>U.S. Department of State</h3>
+        <p>travel.state.gov — <span data-ru="визы и консульства" data-en="visas and consulates"></span></p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">📊</span>Migration Policy Institute</h3>
+        <p>migrationpolicy.org — <span data-ru="аналитика миграции" data-en="migration analytics"></span></p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🤝</span>Welcome.us</h3>
+        <p>welcome.us — <span data-ru="помощь новым иммигрантам" data-en="help for new immigrants"></span></p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">💼</span>Indeed / LinkedIn</h3>
+        <p data-ru="Поиск работы и нетворкинг" data-en="Job search and networking"></p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🏠</span>Zillow / Apartments.com</h3>
+        <p data-ru="Поиск жилья в аренду" data-en="Rental housing search"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="footerText"></p>
+</footer>
+
+<script>
+const LANGS = {
+  ru: {
+    nav: [
+      ["#immigrate","Иммиграция"],
+      ["#communities","Сообщества"],
+      ["#housing","Жильё"],
+      ["#work","Работа"],
+      ["#problems","Проблемы"],
+      ["#useful","Ресурсы"]
+    ],
+    heroTitle:"Русские эмигранты в США",
+    heroText:"Практический гайд: как иммигрировать, где жить, как найти жильё и работу, как адаптироваться.",
+    badges:["Иммиграция","Сообщества","Жильё","Работа"],
+    footer:"Проект ученика 9К класса · 2025/2026 · Гайд для русскоязычных эмигрантов"
+  },
+  en: {
+    nav: [
+      ["#immigrate","Immigration"],
+      ["#communities","Communities"],
+      ["#housing","Housing"],
+      ["#work","Work"],
+      ["#problems","Problems"],
+      ["#useful","Resources"]
+    ],
+    heroTitle:"Russian Immigrants in the USA",
+    heroText:"A practical guide: how to immigrate, where to live, how to find housing and a job, and how to adapt.",
+    badges:["Immigration","Communities","Housing","Work"],
+    footer:"Student project, 9K class · 2025/2026 · Guide for Russian-speaking immigrants"
+  }
+};
+
+let currentLang = 'ru';
+
+function setLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btnRU').classList.toggle('active', lang==='ru');
+  document.getElementById('btnEN').classList.toggle('active', lang==='en');
+
+  const nav = document.getElementById('navLinks');
+  nav.innerHTML = '';
+  LANGS[lang].nav.forEach(([href,text])=>{
+    const a = document.createElement('a');
+    a.href = href; a.textContent = text;
+    nav.appendChild(a);
+  });
+
+  document.getElementById('heroTitle').textContent = LANGS[lang].heroTitle;
+  document.getElementById('heroText').textContent = LANGS[lang].heroText;
+  document.getElementById('badge1').textContent = LANGS[lang].badges[0];
+  document.getElementById('badge2').textContent = LANGS[lang].badges[1];
+  document.getElementById('badge3').textContent = LANGS[lang].badges[2];
+  document.getElementById('badge4').textContent = LANGS[lang].badges[3];
+  document.getElementById('footerText').textContent = LANGS[lang].footer;
+
+  document.querySelectorAll('[data-ru][data-en]').forEach(el=>{
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+}
+
+setLang('ru');
+
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href^="#"]');
+  if(!a) return;
+  e.preventDefault();
+  const target = document.querySelector(a.getAttribute('href'));
+  if(target) target.scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
